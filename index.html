@@ -463,36 +463,96 @@
 </div></div></section>
 
 <section id="store">
-    <div class="cont">
-        <div class="store1">
-            <div class="img1"></div>
-            <p class="product-name">Pure Honey</p>
-            <p class="product-price">$15.00</p>
-            <button onclick="addToCart('Pure Honey', 15)">Add to Cart</button>
-        </div>
-        <div class="store1">
-            <div class="img2"></div>
-            <p class="product-name">Wild Honey</p>
-            <p class="product-price">$20.00</p>
-            <button onclick="addToCart('Wild Honey', 20)">Add to Cart</button>
-        </div>
-        <div class="store1">
-            <div class="img3"></div>
-            <p class="product-name">Sidr Honey</p>
-            <p class="product-price">$25.00</p>
-            <button onclick="addToCart('Sidr Honey', 25)">Add to Cart</button>
-        </div>
-        <div class="store1">
-            <div class="img4"></div>
-            <p class="product-name">Clover Honey</p>
-            <p class="product-price">$30.00</p>
-            <button onclick="addToCart('Clover Honey', 30)">Add to Cart</button>
-        </div>
-        <div class="store1">
-            <div class="img5"></div>
-            <p class="product-name">Acacia Honey</p>
-            <p class="product-price">$40.00</p>
-            <button onclick="addToCart('Acacia Honey', 40)">Add to Cart</button>
+    <div class="catalog-wrap">
+        <div class="catalog" id="catalog">
+            <div class="catalog-page">
+                <div class="catalog-front catalog-cover-front">
+                    <img src="img/edited logooooooooooooooooooooooooooooo.png" class="cover-logo">
+                    <p class="catalog-cover-title">Honey Hive Catalog</p>
+                </div>
+                <div class="catalog-back">🍯</div>
+            </div>
+            <div class="catalog-page">
+                <div class="catalog-front">
+                    <div class="catalog-product">
+                        <div class="img1"></div>
+                        <p class="product-name">Pure Honey</p>
+                        <p class="product-price">$15.00</p>
+                        <button onclick="addToCart('Pure Honey', 15)">Add to Cart</button>
+                    </div>
+                    <div class="catalog-description">
+                        <button class="corner-btn corner-prev" onclick="catalogPrev()" aria-label="Previous page">➤</button>
+                        <h3>Pure Honey</h3>
+                        <p class="product-desc">Raw, unfiltered honey harvested straight from the hive. Light golden color with a mild, floral sweetness that captures nature in its purest form.</p>
+                    </div>
+                </div>
+                <div class="catalog-back">🍯</div>
+            </div>
+            <div class="catalog-page">
+                <div class="catalog-front">
+                    <div class="catalog-product">
+                        <div class="img2"></div>
+                        <p class="product-name">Wild Honey</p>
+                        <p class="product-price">$20.00</p>
+                        <button onclick="addToCart('Wild Honey', 20)">Add to Cart</button>
+                    </div>
+                    <div class="catalog-description">
+                        <button class="corner-btn corner-prev" onclick="catalogPrev()" aria-label="Previous page">➤</button>
+                        <h3>Wild Honey</h3>
+                        <p class="product-desc">Gathered from wildflower meadows, this honey has a bold, rich flavor and a deep amber color that reflects its untamed natural origin.</p>
+                    </div>
+                </div>
+                <div class="catalog-back">🍯</div>
+            </div>
+            <div class="catalog-page">
+                <div class="catalog-front">
+                    <div class="catalog-product">
+                        <div class="img3"></div>
+                        <p class="product-name">Sidr Honey</p>
+                        <p class="product-price">$25.00</p>
+                        <button onclick="addToCart('Sidr Honey', 25)">Add to Cart</button>
+                    </div>
+                    <div class="catalog-description">
+                        <button class="corner-btn corner-prev" onclick="catalogPrev()" aria-label="Previous page">➤</button>
+                        <h3>Sidr Honey</h3>
+                        <p class="product-desc">A rare, premium honey from the Sidr tree, prized for its thick texture, caramel-like taste, and long list of traditional health benefits.</p>
+                    </div>
+                </div>
+                <div class="catalog-back">🍯</div>
+            </div>
+            <div class="catalog-page">
+                <div class="catalog-front">
+                    <div class="catalog-product">
+                        <div class="img4"></div>
+                        <p class="product-name">Clover Honey</p>
+                        <p class="product-price">$30.00</p>
+                        <button onclick="addToCart('Clover Honey', 30)">Add to Cart</button>
+                    </div>
+                    <div class="catalog-description">
+                        <button class="corner-btn corner-prev" onclick="catalogPrev()" aria-label="Previous page">➤</button>
+                        <h3>Clover Honey</h3>
+                        <p class="product-desc">A light, delicately sweet honey with a smooth texture, made from clover blossoms. A gentle everyday honey for tea, toast, and baking.</p>
+                    </div>
+                </div>
+                <div class="catalog-back">🍯</div>
+            </div>
+            <div class="catalog-page">
+                <div class="catalog-front">
+                    <div class="catalog-product">
+                        <div class="img5"></div>
+                        <p class="product-name">Acacia Honey</p>
+                        <p class="product-price">$40.00</p>
+                        <button onclick="addToCart('Acacia Honey', 40)">Add to Cart</button>
+                    </div>
+                    <div class="catalog-description">
+                        <button class="corner-btn corner-prev" onclick="catalogPrev()" aria-label="Previous page">➤</button>
+                        <h3>Acacia Honey</h3>
+                        <p class="product-desc">A pale, clear honey with a delicate, subtly sweet flavor. Slow to crystallize, it stays smooth and pourable for a long time.</p>
+                    </div>
+                </div>
+                <div class="catalog-back">🍯</div>
+            </div>
+            <button class="corner-btn corner-next" onclick="catalogNext()" aria-label="Next page">➤</button>
         </div>
     </div>
     <button class="view-cart-btn" onclick="view()">🛒</button>
@@ -568,5 +628,7 @@
 
 <script src="zika.js"></script>
 <script src="login.js"></script>
+<script src="catalog.js"></script>
+<script src="catalog-animation.js"></script>
 </body>
 </html>

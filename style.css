@@ -56,6 +56,244 @@ section {
     padding: 20px;
 }
 
+/* CATALOG (FLIP BOOK - SPREAD VIEW) */
+.catalog-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 20px 40px;
+    perspective: 2500px;
+}
+
+.catalog {
+    position: relative;
+    width: 640px;
+    height: 460px;
+    transform-style: preserve-3d;
+    transition: traa 5s ease-in-out;
+}
+
+@keyframes traa{
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(360px);
+    }
+}
+/* EACH PAGE (the part that physically flips) */
+.catalog-page {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform-origin: left;
+    transition: transform 1s ease;
+}
+
+.catalog-front,
+.catalog-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    box-shadow: 0px 10px 25px rgba(0,0,0,.25);
+    overflow: hidden;
+}
+
+.catalog-front {
+    display: flex;
+    flex-direction: row;
+    background: #fffdf7;
+    border: 2px solid wheat;
+}
+
+.catalog-back {
+    transform: rotateY(180deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg,#f0e6c8,#fffdf7);
+    color: #8a6a1a;
+    font-size: 48px;
+    text-align: center;
+    border: 2px solid wheat;
+}
+
+/* LEFT HALF: product */
+.catalog-product {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 24px;
+    border-right: 2px dashed wheat;
+    box-sizing: border-box;
+}
+
+/* RIGHT HALF: description */
+.catalog-description {
+    position: relative;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.catalog-description h3 {
+    margin: 0;
+    color: #1a1208;
+    font-size: 18px;
+}
+
+/* COVER PAGE */
+.catalog-cover-front {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: linear-gradient(145deg,#1a1208,#3b2410);
+    border: 2px solid darkgoldenrod;
+}
+
+.cover-logo {
+    width: 220px;
+    height: auto;
+    object-fit: contain;
+}
+
+.catalog-cover-title {
+    color: #e8d5a3;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.product-desc {
+    font-size: 13px;
+    color: #8a6a1a;
+    line-height: 1.5;
+    margin: 4px 0;
+}
+
+.catalog-thanks {
+    font-size: 20px;
+    font-weight: bold;
+    color: #1a1208;
+}
+
+/* NAV INSIDE CATALOG */
+.catalog-nav {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 20;
+    background: rgba(26,18,8,.75);
+    padding: 8px 18px;
+    border-radius: 50px;
+}
+
+.catalog-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 50px;
+    background: darkgoldenrod;
+    color: #fffdf7;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.catalog-btn:hover {
+    background: #b8860b;
+}
+
+/* CORNER PAGE-FLIP BUTTONS */
+.corner-btn {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: darkgoldenrod;
+    color: #fffdf7;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,.3);
+    transition: transform .2s, background .2s;
+}
+
+.corner-btn:hover {
+    background: #b8860b;
+    transform: scale(1.1);
+}
+
+.corner-next {
+    bottom: 16px;
+    right: 16px;
+}
+
+.corner-prev {
+    bottom: 8px;
+    left: 8px;
+    transform: rotate(180deg);
+}
+
+.corner-prev:hover {
+    transform: rotate(180deg) scale(1.1);
+}
+
+/* CATALOG OPEN / CLOSE ANIMATION */
+.catalog-wrap .catalog {
+    transition: transform .6s ease, opacity .6s ease;
+}
+
+.catalog-wrap.catalog-opening .catalog {
+    animation: catalogOpen .7s ease forwards;
+}
+
+.catalog-wrap.catalog-closing .catalog {
+    animation: catalogClose .5s ease forwards;
+}
+
+@keyframes catalogOpen {
+    0% {
+        transform: translateX(0) scale(.82) rotateY(0deg);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(70px) scale(1) rotateY(-8deg);
+        opacity: 1;
+    }
+}
+
+@keyframes catalogClose {
+    0% {
+        transform: translateX(70px) scale(1) rotateY(-8deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(0) scale(.82) rotateY(0deg);
+        opacity: 0;
+    }
+}
+
 .store1 {
     display: flex;
     flex-direction: column;
@@ -120,26 +358,38 @@ section {
 }
 
 .product-price {
-    font-size: 14px;
-    color: #8a6a1a;
-    margin: 0;
+    display: inline-block;
+    align-self: center;
+    margin: 4px 0;
+    padding: 5px 16px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #1a1208;
+    background: linear-gradient(135deg, #e8d5a3, #f0e6c8);
+    border: 1px solid darkgoldenrod;
+    border-radius: 50px;
 }
 
-.store1 button {
+.store1 button,
+.catalog-product button {
     position: relative;
-    padding: 8px;
+    width: 100%;
+    padding: 14px;
     background: #1a1208;
     color: #e8d5a3;
     border: none;
-    border-radius: 8px;
-    font-size: 14px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
     cursor: pointer;
     margin-top: auto;
     overflow: hidden;
     isolation: isolate;
+    box-sizing: border-box;
 }
 
-.store1 button::before {
+.store1 button::before,
+.catalog-product button::before {
     content: '';
     position: absolute;
     top: -50%;
@@ -151,7 +401,8 @@ section {
     z-index: -2;
 }
 
-.store1 button::after {
+.store1 button::after,
+.catalog-product button::after {
     content: '';
     position: absolute;
     inset: 2px;
@@ -160,7 +411,8 @@ section {
     z-index: -1;
 }
 
-.store1 button:hover::after {
+.store1 button:hover::after,
+.catalog-product button:hover::after {
     background: #2e1f0a;
 }
 
@@ -541,6 +793,34 @@ ul {
         height: 180px;
     }
 
+    .catalog {
+        width: 92vw;
+        height: 480px;
+    }
+
+    .cover-logo {
+        width: 140px;
+    }
+
+    .catalog-front {
+        flex-direction: column;
+    }
+
+    .catalog-product,
+    .catalog-description {
+        width: 100%;
+        padding: 14px;
+    }
+
+    .catalog-product {
+        border-right: none;
+        border-bottom: 2px dashed wheat;
+    }
+
+    .catalog-product .img1, .catalog-product .img2, .catalog-product .img3, .catalog-product .img4, .catalog-product .img5 {
+        height: 90px;
+    }
+
     .cart {
         width: 95vw;
     }
@@ -584,4 +864,3 @@ ul {
         padding: 10px;
     }
 }
-
