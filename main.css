@@ -3,11 +3,6 @@
     margin: 0;
 }
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-}
-
 .image {
     background-image: url(img/7.png);
     background-position: center;
@@ -223,42 +218,145 @@ html {
 }
   
 
-@media (max-width: 768px) {
-    .about-hero {
-        flex-direction: column;
-        text-align: center;
+/* Tablet / small laptop: the hero copy was pinned 130px from the left with
+   70px type, which leaves too little room below ~1100px. */
+@media (max-width: 1100px) {
+    .text {
+        padding-top: 150px;
+        padding-left: 60px;
     }
 
-    .about-hero img {
-        width: 100%;
-        margin-top: 20px;
+    .t1 {
+        font-size: 54px;
     }
 
-    .about-care-box {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .about-item {
-        width: 100%;
-        text-align: center;
-    }
-}
-/*
-@media (max-width: 480px) {
-    .about-hero {
-        padding: 40px;
-    }
-
-    .about-hero h1 {
+    .t2,
+    .t3 {
         font-size: 40px;
     }
 
-    .about-hero p {
+    .line {
+        font-size: 46px;
+    }
+
+    .t4 {
+        font-size: 24px;
+    }
+
+    .b1 {
+        margin-left: 0;
+    }
+
+    .text2 {
+        padding-right: 40px;
+        max-width: 440px;
+    }
+
+    .t6 {
+        font-size: 76px;
+    }
+
+    .om {
+        font-size: 48px;
+    }
+
+    .text3 {
+        padding: 0 20px;
+    }
+
+    /* The three "why us" cards are one wide picture, so keep its proportions
+       instead of cropping the outer cards off at the sides. */
+    .image3 {
+        height: auto;
+        aspect-ratio: 1600 / 371;
+        background-size: 100% 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .text {
+        padding: 110px 20px 40px;
+        height: auto;
+    }
+
+    .t1 {
+        font-size: 40px;
+        line-height: 1.1;
+    }
+
+    .t2,
+    .t3 {
+        font-size: 28px;
+    }
+
+    .line {
+        font-size: 30px;
+        overflow: hidden;
+    }
+
+    .t4 {
+        font-size: 17px;
+        line-height: 1.5;
+    }
+
+    .b1 {
+        margin-left: 0;
+    }
+
+    .image,
+    .image2,
+    .image4 {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 40px 0;
+    }
+
+    /* The copy has hard line breaks that only work on a wide screen */
+    .t7 br,
+    .t0 br {
+        display: none;
+    }
+
+    .image2 {
+        justify-content: center;
+    }
+
+    .text2 {
+        padding: 0 20px;
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .t5 {
+        font-size: 24px;
+    }
+
+    .t6 {
+        font-size: 44px;
+        line-height: 1.05;
+    }
+
+    .t7 {
+        font-size: 16px;
+        text-align: center;
+    }
+
+    .text3 {
+        max-width: 100%;
+        padding: 0 20px;
+    }
+
+    .t8 {
         font-size: 18px;
     }
 
-    .about-care {
-        padding: 30px;
+    .om {
+        font-size: 34px;
     }
-} */
+
+    .t0 {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+}

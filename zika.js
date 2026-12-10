@@ -35,10 +35,11 @@ function clearCart() {
     view();
 }
 
-function view() {
+function view(ev) {
     let overlay = document.getElementById("cartOverlay");
+    let target = ev && ev.target ? ev.target : null;
 
-    if (overlay.style.display === "flex" && event.target.closest(".cart-overlay") === overlay && !event.target.closest(".cart")) {
+    if (overlay.style.display === "flex" && target && target.closest(".cart-overlay") === overlay && !target.closest(".cart")) {
         overlay.style.display = "none";
         return;
     }
@@ -61,7 +62,7 @@ function view() {
         total = cart.reduce((sum, item) => sum + item.price, 0);
     }
 
-    document.getElementById("cartTotal").innerHTML = "$" + total ;
+    document.getElementById("cartTotal").innerHTML = "$" + total.toFixed(2);
     overlay.style.display = "flex";
 }
 function closeCart() {
@@ -85,20 +86,6 @@ function checkout() {
     clearCart();
     closeCart();
 }
-  let mynums = document.querySelectorAll(".num");
-    for (let i = 0; i < mynums.length; i++) {
-        startCount(mynums[i]);
-    }
-    
-    function startCount(el) {
-        let goal = el.dataset.goal;
-        let count = setInterval(() => {
-            el.textContent++;
-            if (el.textContent == goal) {
-                clearInterval(count);
-            }
-        }, 2000 / goal);
-    }
 
     const catalogPages = document.querySelectorAll(".catalog-page");
 const totalCatalogPages = catalogPages.length;
@@ -107,12 +94,6 @@ let catalogIndex = 0;
 catalogPages.forEach((page, i) => {
     page.style.zIndex = totalCatalogPages - i;
 });
-
-function updateCatalogCount() {
-    document.getElementById("catalogCount").textContent =
-        (catalogIndex + 1) + " / " + totalCatalogPages;
-}
-updateCatalogCount();
 
 function catalogNext() {
     if (catalogIndex >= totalCatalogPages - 1) return;
@@ -127,7 +108,6 @@ function catalogNext() {
     page.addEventListener("transitionend", onEnd);
 
     catalogIndex++;
-    updateCatalogCount();
 }
 
 function catalogPrev() {
@@ -144,7 +124,6 @@ function catalogPrev() {
     };
     page.addEventListener("transitionend", onEnd);
 
-    updateCatalogCount();
 }
 // The catalog now stays visually "closed" (flat, centered, no tilt) the
 // moment the Store section is shown. The "book slides right and opens"
@@ -196,4 +175,35 @@ function catalogPrev() {
             wrap.classList.add('catalog-opening');
         }
     };
+
+    // Keep the previous/next controls in sync with the current page: the
+    // "previous" button is meaningless on the closed cover, so hide it there.
+    function updateCatalogControls() {
+        if (catalogIndex <= 0) {
+            wrap.classList.add('catalog-at-cover');
+        } else {
+            wrap.classList.remove('catalog-at-cover');
+        }
+    }
+    var wrappedNext = window.catalogNext;
+    window.catalogNext = function () {
+        wrappedNext.apply(this, arguments);
+        updateCatalogControls();
+    };
+    var originalPrev = window.catalogPrev;
+    window.catalogPrev = function () {
+        originalPrev.apply(this, arguments);
+        updateCatalogControls();
+    };
+    updateCatalogControls();
 })();
+
+function closePopup() {
+    document.getElementById("popupOverlay").classList.remove("active");
+}
+
+document.getElementById("contactForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    this.reset();
+    document.getElementById("popupOverlay").classList.add("active");
+});

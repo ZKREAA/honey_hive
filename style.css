@@ -46,6 +46,7 @@ section {
 #store {
     background-color: wheat;
     min-height: 100vh;
+    position: relative;
     /* padding: 20px; */
 }
 
@@ -58,6 +59,7 @@ section {
 
 /* CATALOG (FLIP BOOK - SPREAD VIEW) */
 .catalog-wrap {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -67,7 +69,7 @@ section {
 
 .catalog {
     position: relative;
-    width: 640px;
+    width: min(640px, 92vw);
     height: 460px;
     transform-style: preserve-3d;
     transition: traa 5s ease-in-out;
@@ -244,14 +246,27 @@ section {
     transform: scale(1.1);
 }
 
-.corner-next {
-    bottom: 16px;
-    right: 16px;
+/* Both page-flip buttons live in one row at the bottom of the card */
+.catalog-controls {
+    position: absolute;
+    left: 75%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 30;
+}
+
+.catalog-controls .corner-btn {
+    position: static;
+}
+
+.catalog-at-cover .corner-prev {
+    visibility: hidden;
 }
 
 .corner-prev {
-    bottom: 8px;
-    left: 8px;
     transform: rotate(180deg);
 }
 
@@ -417,9 +432,8 @@ section {
 }
 
 .view-cart-btn {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
+    position: relative;
+    margin: 18px auto 0;
     display: flex;
     align-items: center;
     padding: 12px 30px;
@@ -644,7 +658,8 @@ footer {
     gap: 12px;
 }
 
-.social-icons a {
+.social-icons a,
+.social-icons .social-icon {
     width: 36px;
     height: 36px;
     border-radius: 50%;
@@ -658,7 +673,8 @@ footer {
     transition: background 0.2s;
 }
 
-.social-icons a:hover {
+.social-icons a:hover,
+.social-icons .social-icon:hover {
     background: #f28622;
 }
 
@@ -766,6 +782,84 @@ ul {
     .column {
         flex: 1 1 100%;
     }
+
+    /* The book slides right to make room for the opened page. There is no
+       room for that on a phone, so it opens in place, flat, instead of
+       sliding and tilting off the left edge of the screen. */
+    @keyframes catalogOpen {
+        0% {
+            transform: translateX(0) scale(.92) rotateY(0deg);
+            opacity: 0;
+        }
+        100% {
+            transform: translateX(0) scale(1) rotateY(0deg);
+            opacity: 1;
+        }
+    }
+
+    /* A turned page used to swing out to the left of the card, which pushed
+       the open book off the screen. On a phone the page turns in place, so
+       the card always stays inside the viewport. */
+    .catalog-page {
+        transform-origin: center;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .catalog-wrap {
+        padding: 30px 12px 30px;
+    }
+
+    .catalog {
+        width: 92vw;
+        height: 470px;
+    }
+
+    .cover-logo {
+        width: 140px;
+    }
+
+    /* One column: product on top, description under it */
+    .catalog-front {
+        flex-direction: column;
+    }
+
+    .catalog-product,
+    .catalog-description {
+        width: 100%;
+        padding: 16px 14px;
+    }
+
+    .catalog-product {
+        border-right: none;
+        border-bottom: 2px dashed wheat;
+    }
+
+    .catalog-product .img1,
+    .catalog-product .img2,
+    .catalog-product .img3,
+    .catalog-product .img4,
+    .catalog-product .img5 {
+        height: 96px;
+    }
+
+    .catalog-description {
+        padding-bottom: 62px;
+    }
+
+    .catalog-description h3 {
+        font-size: 16px;
+    }
+
+    .product-desc {
+        font-size: 12.5px;
+        line-height: 1.45;
+    }
+
+    .catalog-controls {
+        left: 50%;
+    }
 }
 
 @media (max-width: 480px) {
@@ -793,34 +887,6 @@ ul {
         height: 180px;
     }
 
-    .catalog {
-        width: 92vw;
-        height: 480px;
-    }
-
-    .cover-logo {
-        width: 140px;
-    }
-
-    .catalog-front {
-        flex-direction: column;
-    }
-
-    .catalog-product,
-    .catalog-description {
-        width: 100%;
-        padding: 14px;
-    }
-
-    .catalog-product {
-        border-right: none;
-        border-bottom: 2px dashed wheat;
-    }
-
-    .catalog-product .img1, .catalog-product .img2, .catalog-product .img3, .catalog-product .img4, .catalog-product .img5 {
-        height: 90px;
-    }
-
     .cart {
         width: 95vw;
     }
@@ -841,8 +907,6 @@ ul {
     .view-cart-btn {
         padding: 10px 20px;
         font-size: 14px;
-        bottom: 14px;
-        right: 14px;
     }
 
     footer {
@@ -863,4 +927,33 @@ ul {
         font-size: 14px;
         padding: 10px;
     }
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.social-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+}
+
+.dead-link {
+    color: inherit;
+    opacity: 0.75;
+    cursor: default;
 }

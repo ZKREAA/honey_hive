@@ -1,0 +1,29 @@
+Files removed in the fixes branch (delete the same paths in your copy):
+
+Demo pages:
+  test.html
+  sss.css
+  zika.html
+  zika.css
+
+Unreferenced images:
+  img/1778954213928.png
+  img/1778954324264.png
+  img/6.png
+  img/WhatsApp Image 2026-06-08 at 12.00.29 AM.jpeg
+  img/archimar-honey-bee-10052324.jpg
+  img/art-rachen-Asj5DFw8UAw-unsplash.jpg
+  img/bee-svgrepo-com.png
+  img/benyamin-bohlouli-Rcj302Npzis-unsplash.jpg
+  img/file_00000000506c71fdbacb4052be058409.png
+  img/file_00000000718871f58fd1e5ab68f80a3d.png
+  img/honey.png
+  img/john-wick-neon-art-3840x2160-25470.jpg
+  img/login.png
+  img/login1.png
+  img/logo.png
+  img/pexels-helloaesthe-11032868 (1).jpg
+
+index.html, style.css, main.css, login.css, contact.css, about.css, zika.js and README.md in this zip replace the ones in the repo.
+login.js is unchanged and is not in this zip.
+Every image still referenced by the pages and CSS is kept and untouched.

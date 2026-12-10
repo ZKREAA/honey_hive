@@ -1,5 +1,5 @@
 
-body{
+#about{
     background:#2b1205;
     color:white;
 }
@@ -69,6 +69,8 @@ body{
 
 .about-right img{
     width:350px;
+    max-width:100%;
+    height:auto;
     border-radius:20px;
 }
 
@@ -80,4 +82,130 @@ body{
 .about-mission h2{
     color:#e0a12a;
     margin-bottom:20px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1100px){
+    .about-hero{
+        padding:56px 40px;
+        gap:30px;
+    }
+
+    .about-hero h1{
+        font-size:54px;
+    }
+
+    .about-hero img{
+        width:340px;
+        max-width:100%;
+        height:auto;
+    }
+
+    .about-care{
+        width:92%;
+        padding:40px 30px;
+    }
+
+    .about-right img{
+        width:300px;
+    }
+
+    .about-mission{
+        padding:60px 40px;
+    }
+}
+
+@media (max-width: 768px){
+    .about-hero{
+        flex-direction:column;
+        text-align:center;
+        padding:40px 24px;
+        gap:24px;
+    }
+
+    .about-hero h1{
+        font-size:38px;
+    }
+
+    .about-hero h3{
+        font-size:18px;
+    }
+
+    .about-hero p{
+        font-size:17px;
+        line-height:1.7;
+    }
+
+    .about-hero img{
+        width:100%;
+        max-width:360px;
+        margin-top:8px;
+    }
+
+    .about-care{
+        width:calc(100% - 24px);
+        margin:0 auto;
+        padding:30px 20px;
+        border-radius:16px;
+    }
+
+    .about-care h2{
+        font-size:24px;
+        margin-bottom:24px;
+    }
+
+    .about-care-box{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .about-item{
+        width:100%;
+        text-align:center;
+        margin-bottom:28px;
+    }
+
+    .about-item p{
+        font-size:16px;
+        line-height:1.6;
+    }
+
+    .about-right img{
+        width:100%;
+        max-width:320px;
+    }
+
+    .about-mission{
+        padding:40px 20px;
+    }
+
+    .about-mission h2{
+        font-size:24px;
+    }
+}
+
+@media (max-width: 480px){
+    .about-hero{
+        padding:32px 16px;
+    }
+
+    .about-hero h1{
+        font-size:30px;
+    }
+
+    .about-hero p{
+        font-size:16px;
+    }
+
+    .about-care{
+        padding:24px 16px;
+    }
+
+    .about-mission{
+        padding:32px 16px;
+    }
+
+    .about-mission p{
+        font-size:15px;
+    }
 }
